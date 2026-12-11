@@ -11,6 +11,7 @@ import TanStackQueryDevtools from '../integrations/tanstack-query/devtools'
 import appCss from '../styles.css?url'
 
 import type { QueryClient } from '@tanstack/react-query'
+import Footer from '#/components/base/footer'
 import Navbar from '#/components/base/navbar'
 
 interface MyRouterContext {
@@ -50,6 +51,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <body>
         <Navbar />
         {children}
+        <Footer />
         <TanStackDevtools
           config={{
             position: 'bottom-right',

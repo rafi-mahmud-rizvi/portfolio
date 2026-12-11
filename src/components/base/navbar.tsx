@@ -18,34 +18,68 @@ import {
   NavigationMenuTrigger,
 } from '@/components/ui/navigation-menu'
 import { Button } from '../ui/button'
-
+import Logo from './logo'
+import { type LinkOptions, Link } from '@tanstack/react-router'
+type TNavigationMenuItem = {
+  label: string
+  href: LinkOptions
+}
+const navigationMenuItems: TNavigationMenuItem[] = [
+  {
+    label: 'Skills',
+    href: { to: '/skills' },
+  },
+  {
+    label: 'Projects',
+    href: { to: '/projects' },
+  },
+  {
+    label: 'Education',
+    href: { to: '/education' },
+  },
+  {
+    label: 'Experience',
+    href: { to: '/experience' },
+  },
+]
 export default function Navbar() {
   return (
     <header className="px-4 border-b border-slate-200 py-2">
       <NavigationMenu className="mx-auto max-w-6xl grid grid-cols-2 md:grid-cols-[1fr_4fr_1fr] gap-2">
         {/* *:bg-pink-300 */}
-        <span className="text-base font-light">Rafi Mahmud</span>
-        <div className="hidden md:flex justify-center">
-          <div className="flex gap-2 justify-center items-center">
-            <House />
-            <SquareLibrary />
-            <Folder />
-            <BriefcaseBusiness />
-            <GraduationCap />
-          </div>
-          <NavigationMenuList>
-            <NavigationMenuItem>
-              <House />
-              {/* <NavigationMenuTrigger>
-             
-                </NavigationMenuTrigger> */}
-              {/* <NavigationMenuContent>
-                  <NavigationMenuLink>Link</NavigationMenuLink>
-                </NavigationMenuContent> */}
+        <Logo />
+        <NavigationMenuList className="hidden md:flex justify-center items-center gap-6">
+          {/* <NavigationMenuItem>
+            <Link to="/skills" className="font-light text-sm">
+              Skills
+            </Link>
+          </NavigationMenuItem>
+          <NavigationMenuItem>
+            <Link to="/projects" className="font-light text-sm">
+              Projects
+            </Link>
+          </NavigationMenuItem>
+          <NavigationMenuItem>
+            <Link to="/education" className="font-light text-sm">
+              Education
+            </Link>
+          </NavigationMenuItem>
+          <NavigationMenuItem>
+            <Link to="/experience" className="font-light text-sm">
+              Experience
+            </Link>
+          </NavigationMenuItem> */}
+          {navigationMenuItems.map((item) => (
+            <NavigationMenuItem key={item.label}>
+              <Link
+                to={item.href.to}
+                className="font-light text-sm text-slate-500! hover:text-slate-700! transition-colors"
+              >
+                {item.label}
+              </Link>
             </NavigationMenuItem>
-          </NavigationMenuList>
-          {/* <Award /> */}
-        </div>
+          ))}
+        </NavigationMenuList>
         <div className="flex gap-1.5 justify-end items-center">
           <Button size={'icon-sm'} variant={'ghost'}>
             <Download />
