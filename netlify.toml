@@ -1,0 +1,3 @@
+[build]
+  command = "NETLIFY=true vite build"
+  publish = "dist/client"
