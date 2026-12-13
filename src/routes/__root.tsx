@@ -1,5 +1,6 @@
 import {
   HeadContent,
+  ScriptOnce,
   Scripts,
   createRootRouteWithContext,
 } from '@tanstack/react-router'
@@ -13,6 +14,7 @@ import appCss from '../styles.css?url'
 import type { QueryClient } from '@tanstack/react-query'
 import Footer from '#/components/base/footer'
 import Navbar from '#/components/base/navbar'
+import { themeInitScript } from '#/components/base/theme-toggle'
 
 interface MyRouterContext {
   queryClient: QueryClient
@@ -44,9 +46,10 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <ScriptOnce>{themeInitScript}</ScriptOnce>
       </head>
       <body>
         <Navbar />

@@ -65,13 +65,16 @@ export default function Footer() {
   }
 
   return (
-    <footer className="mt-8 border-t border-slate-200/80">
+    <footer className="mt-8 border-t border-border">
       <div className="mx-auto max-w-2xl px-4 py-12 space-y-8 text-center">
         <div className="flex flex-col items-center gap-3">
-          <Badge variant="secondary" className="px-3 py-1 text-slate-600">
+          <Badge
+            variant="secondary"
+            className="px-3 py-1 text-muted-foreground"
+          >
             Get in touch
           </Badge>
-          <p className="max-w-md text-slate-500 font-light">
+          <p className="max-w-md text-muted-foreground font-light">
             What&apos;s next? Feel free to reach out to me if you&apos;re
             looking for a developer, have a query, or simply want to connect.
           </p>
@@ -87,10 +90,10 @@ export default function Footer() {
                 key={item.id}
                 className="flex flex-wrap items-center justify-center gap-3"
               >
-                <Icon className="size-5 text-slate-500 shrink-0" />
+                <Icon className="size-5 text-muted-foreground shrink-0" />
                 <a
                   href={item.href}
-                  className="text-lg sm:text-2xl font-bold tracking-tight text-slate-800 hover:text-slate-600 transition-colors break-all"
+                  className="text-lg sm:text-2xl font-bold tracking-tight text-foreground hover:text-muted-foreground transition-colors break-all"
                 >
                   {item.value}
                 </a>
@@ -98,7 +101,7 @@ export default function Footer() {
                   type="button"
                   onClick={() => handleCopy(item.id, item.value)}
                   aria-label={`Copy ${item.label}`}
-                  className="inline-flex items-center justify-center rounded-md p-1.5 text-slate-500 hover:bg-secondary hover:text-slate-800 transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center rounded-md p-1.5 text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors cursor-pointer"
                 >
                   {isCopied ? (
                     <Check className="size-4 text-lime-600" />
@@ -112,7 +115,7 @@ export default function Footer() {
         </div>
 
         <div className="space-y-3">
-          <p className="text-xs font-light text-slate-500">
+          <p className="text-xs font-light text-muted-foreground">
             You may also find me on these platforms!
           </p>
           <div className="flex items-center justify-center gap-3">
@@ -132,7 +135,7 @@ export default function Footer() {
                     }
                   }}
                   aria-label={social.label}
-                  className="inline-flex items-center justify-center rounded-md p-2 text-slate-500 hover:bg-secondary hover:text-slate-800 transition-colors"
+                  className="inline-flex items-center justify-center rounded-md p-2 text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
                 >
                   <Icon className="size-4" />
                 </a>
@@ -142,7 +145,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-slate-200/70 bg-slate-50/70 py-4 px-4 text-center text-xs font-light text-slate-500">
+      <div className="border-t border-border bg-muted/50 py-4 px-4 text-center text-xs font-light text-muted-foreground">
         &copy; {dayjs().year()} | Coded with ❤️ by Rafi Mahmud Rizvi
       </div>
     </footer>

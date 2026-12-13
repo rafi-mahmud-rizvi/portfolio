@@ -164,10 +164,10 @@ export default function SkillsSection() {
   return (
     <section className="mx-auto max-w-2xl py-8 space-y-6">
       <div className="flex flex-col items-center gap-3 text-center">
-        <Badge variant="secondary" className="px-3 py-1 text-slate-600">
+        <Badge variant="secondary" className="px-3 py-1 text-muted-foreground">
           Skills
         </Badge>
-        <p className="text-slate-500 font-light">
+        <p className="text-muted-foreground font-light">
           The skills, tools and technologies I work with:
         </p>
       </div>
@@ -190,8 +190,8 @@ export default function SkillsSection() {
               className={cn(
                 'rounded-full px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer border',
                 isActive
-                  ? 'bg-slate-800 text-white border-slate-800'
-                  : 'bg-secondary/60 text-slate-600 border-transparent hover:bg-secondary hover:text-slate-800',
+                  ? 'bg-primary text-primary-foreground border-primary'
+                  : 'bg-secondary/70 text-muted-foreground border-transparent hover:bg-secondary hover:text-foreground',
               )}
             >
               {tab.label}
@@ -214,14 +214,14 @@ export default function SkillsSection() {
             <Card key={group.id} className="skill-card shadow-sm">
               <CardHeader className="pb-1">
                 <div className="flex items-center gap-2.5">
-                  <span className="inline-flex size-8 items-center justify-center rounded-lg bg-secondary text-slate-800">
+                  <span className="inline-flex size-8 items-center justify-center rounded-lg bg-secondary text-foreground">
                     <CategoryIcon className="size-4" />
                   </span>
-                  <CardTitle className="text-base text-slate-800">
+                  <CardTitle className="text-base text-foreground">
                     {group.title}
                   </CardTitle>
                 </div>
-                <CardDescription className="text-xs font-light text-slate-500">
+                <CardDescription className="text-xs font-light text-muted-foreground">
                   {group.description}
                 </CardDescription>
               </CardHeader>
@@ -234,7 +234,7 @@ export default function SkillsSection() {
                       <Badge
                         key={item.name}
                         variant="secondary"
-                        className="px-2.5 py-1 text-xs font-normal text-slate-700 gap-1.5"
+                        className="px-2.5 py-1 text-xs font-normal text-secondary-foreground gap-1.5"
                       >
                         {ItemIcon && <ItemIcon className="size-3.5" />}
                         <span>{item.name}</span>

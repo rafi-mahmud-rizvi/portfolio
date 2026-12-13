@@ -82,8 +82,10 @@ export default function ContactFormCard({ className }: { className?: string }) {
   return (
     <Card className={cn('shadow-sm', className)}>
       <CardHeader>
-        <CardTitle className="text-lg text-slate-800">Send a Message</CardTitle>
-        <CardDescription className="text-xs font-light text-slate-500">
+        <CardTitle className="text-lg text-foreground">
+          Send a Message
+        </CardTitle>
+        <CardDescription className="text-xs font-light text-muted-foreground">
           Fill out the form below to compose an email directly with your inquiry
           details.
         </CardDescription>
@@ -107,7 +109,7 @@ export default function ContactFormCard({ className }: { className?: string }) {
                   <div className="space-y-1.5">
                     <Label
                       htmlFor={field.name}
-                      className="text-xs font-medium text-slate-700"
+                      className="text-xs font-medium text-foreground"
                     >
                       Your Name
                     </Label>
@@ -136,7 +138,7 @@ export default function ContactFormCard({ className }: { className?: string }) {
                   <div className="space-y-1.5">
                     <Label
                       htmlFor={field.name}
-                      className="text-xs font-medium text-slate-700"
+                      className="text-xs font-medium text-foreground"
                     >
                       Your Email
                     </Label>
@@ -167,7 +169,7 @@ export default function ContactFormCard({ className }: { className?: string }) {
                 <div className="space-y-1.5">
                   <Label
                     htmlFor="topic-select"
-                    className="text-xs font-medium text-slate-700"
+                    className="text-xs font-medium text-foreground"
                   >
                     Inquiry Type
                   </Label>
@@ -209,7 +211,7 @@ export default function ContactFormCard({ className }: { className?: string }) {
                 <div className="space-y-1.5">
                   <Label
                     htmlFor={field.name}
-                    className="text-xs font-medium text-slate-700"
+                    className="text-xs font-medium text-foreground"
                   >
                     Message
                   </Label>
@@ -233,12 +235,12 @@ export default function ContactFormCard({ className }: { className?: string }) {
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
             {submittedData ? (
-              <span className="text-xs font-light text-lime-700">
+              <span className="text-xs font-light text-lime-700 dark:text-lime-400">
                 Prepared email for &ldquo;{submittedData.topic}&rdquo; from{' '}
                 {submittedData.name}.
               </span>
             ) : (
-              <span className="text-xs font-light text-slate-400">
+              <span className="text-xs font-light text-muted-foreground">
                 Validated with Zod &amp; TanStack Form
               </span>
             )}

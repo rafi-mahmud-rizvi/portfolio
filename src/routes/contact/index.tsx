@@ -59,13 +59,16 @@ function ContactPage() {
     <div className="px-4">
       <div ref={containerRef} className="mx-auto max-w-4xl py-10 space-y-8">
         <header className="space-y-3">
-          <Badge variant="secondary" className="px-3 py-1 text-slate-600">
+          <Badge
+            variant="secondary"
+            className="px-3 py-1 text-muted-foreground"
+          >
             Contact Me
           </Badge>
-          <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-slate-800">
+          <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-foreground">
             Let&apos;s Work Together
           </h1>
-          <p className="max-w-2xl text-sm text-slate-500 font-light leading-relaxed">
+          <p className="max-w-2xl text-sm text-muted-foreground font-light leading-relaxed">
             Have a frontend engineering role, product idea, or collaboration in
             mind? Reach out directly or send a message below.
           </p>
@@ -78,15 +81,15 @@ function ContactPage() {
             <CardHeader className="space-y-2">
               <Badge
                 variant="outline"
-                className="w-fit border-lime-500 text-lime-600 text-xs"
+                className="w-fit border-lime-500 text-lime-600 dark:text-lime-400 text-xs"
               >
-                <span className="size-1.5 rounded-full bg-lime-600" />
+                <span className="size-1.5 rounded-full bg-lime-600 dark:bg-lime-400" />
                 Available for hire
               </Badge>
-              <CardTitle className="text-lg text-slate-800">
+              <CardTitle className="text-lg text-foreground">
                 Direct Contact
               </CardTitle>
-              <CardDescription className="text-xs font-light text-slate-500">
+              <CardDescription className="text-xs font-light text-muted-foreground">
                 Rafi Mahmud Rizvi &bull; Software Engineer (Frontend)
               </CardDescription>
             </CardHeader>
@@ -95,14 +98,14 @@ function ContactPage() {
               <Separator />
 
               <div className="space-y-1">
-                <p className="text-xs font-light text-slate-500 flex items-center gap-1.5">
+                <p className="text-xs font-light text-muted-foreground flex items-center gap-1.5">
                   <Mail className="size-3.5" />
                   Email
                 </p>
                 <div className="flex items-center justify-between gap-2">
                   <a
                     href="mailto:personal.rafimahmudrizvi@gmail.com"
-                    className="text-xs sm:text-sm font-medium text-slate-800 hover:text-slate-600 break-all"
+                    className="text-xs sm:text-sm font-medium text-foreground hover:text-ring break-all"
                   >
                     personal.rafimahmudrizvi@gmail.com
                   </a>
@@ -119,21 +122,21 @@ function ContactPage() {
                     {copiedField === 'email' ? (
                       <Check className="size-3.5 text-lime-600" />
                     ) : (
-                      <Copy className="size-3.5 text-slate-500" />
+                      <Copy className="size-3.5 text-muted-foreground" />
                     )}
                   </Button>
                 </div>
               </div>
 
               <div className="space-y-1">
-                <p className="text-xs font-light text-slate-500 flex items-center gap-1.5">
+                <p className="text-xs font-light text-muted-foreground flex items-center gap-1.5">
                   <Phone className="size-3.5" />
                   Phone
                 </p>
                 <div className="flex items-center justify-between gap-2">
                   <a
                     href="tel:+8801879606891"
-                    className="text-xs sm:text-sm font-medium text-slate-800 hover:text-slate-600"
+                    className="text-xs sm:text-sm font-medium text-foreground hover:text-ring"
                   >
                     +8801879606891
                   </a>
@@ -148,28 +151,28 @@ function ContactPage() {
                     {copiedField === 'phone' ? (
                       <Check className="size-3.5 text-lime-600" />
                     ) : (
-                      <Copy className="size-3.5 text-slate-500" />
+                      <Copy className="size-3.5 text-muted-foreground" />
                     )}
                   </Button>
                 </div>
               </div>
 
               <div className="space-y-1">
-                <p className="text-xs font-light text-slate-500 flex items-center gap-1.5">
+                <p className="text-xs font-light text-muted-foreground flex items-center gap-1.5">
                   <MapPin className="size-3.5" />
                   Location
                 </p>
-                <p className="text-xs sm:text-sm font-medium text-slate-800">
+                <p className="text-xs sm:text-sm font-medium text-foreground">
                   Rangpur, Bangladesh
                 </p>
               </div>
 
               <div className="space-y-1">
-                <p className="text-xs font-light text-slate-500 flex items-center gap-1.5">
+                <p className="text-xs font-light text-muted-foreground flex items-center gap-1.5">
                   <Globe className="size-3.5" />
                   Languages
                 </p>
-                <p className="text-xs sm:text-sm font-medium text-slate-800">
+                <p className="text-xs sm:text-sm font-medium text-foreground">
                   Bengali (Native), English (Proficient)
                 </p>
               </div>

@@ -69,13 +69,16 @@ function ExperiencePage() {
     <div className="px-4">
       <div ref={containerRef} className="mx-auto max-w-4xl py-10 space-y-8">
         <header className="space-y-3">
-          <Badge variant="secondary" className="px-3 py-1 text-slate-600">
+          <Badge
+            variant="secondary"
+            className="px-3 py-1 text-muted-foreground"
+          >
             Experience
           </Badge>
-          <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-slate-800">
+          <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-foreground">
             Work Experience &amp; Contributions
           </h1>
-          <p className="max-w-2xl text-sm text-slate-500 font-light leading-relaxed">
+          <p className="max-w-2xl text-sm text-muted-foreground font-light leading-relaxed">
             Professional experience building production dashboards, admin
             panels, and responsive frontend interfaces.
           </p>
@@ -90,30 +93,30 @@ function ExperiencePage() {
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge
                     variant="secondary"
-                    className="px-2.5 py-0.5 text-xs font-medium text-slate-600"
+                    className="px-2.5 py-0.5 text-xs font-medium text-secondary-foreground"
                   >
                     {experienceData.employmentType}
                   </Badge>
                   <Badge
                     variant="outline"
-                    className="px-2.5 py-0.5 text-xs font-normal text-slate-500"
+                    className="px-2.5 py-0.5 text-xs font-normal text-muted-foreground"
                   >
                     {dayjs(experienceData.startDate).format('YYYY')} &ndash;{' '}
                     {dayjs(experienceData.endDate).format('MMM YYYY')}
                   </Badge>
                 </div>
 
-                <h2 className="text-xl font-bold tracking-tight text-slate-800 pt-1">
+                <h2 className="text-xl font-bold tracking-tight text-foreground pt-1">
                   {experienceData.role}
                 </h2>
 
-                <p className="text-sm font-light text-slate-500">
+                <p className="text-sm font-light text-muted-foreground">
                   {experienceData.company} &bull;{' '}
                   <a
                     href={experienceData.companyUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-slate-600 underline hover:text-slate-800"
+                    className="inline-flex items-center gap-1 text-foreground underline hover:text-ring"
                   >
                     encoderit.net
                     <ExternalLink className="size-3" />
@@ -121,7 +124,7 @@ function ExperiencePage() {
                 </p>
               </div>
 
-              <div className="rounded-xl border border-slate-200/80 bg-slate-50 px-4 py-2.5">
+              <div className="rounded-xl border border-border bg-white/95 px-4 py-2.5">
                 <img
                   src={experienceData.logo}
                   alt={experienceData.company}
@@ -132,7 +135,7 @@ function ExperiencePage() {
 
             <Separator />
 
-            <p className="text-sm font-light text-slate-500 leading-relaxed">
+            <p className="text-sm font-light text-muted-foreground leading-relaxed">
               {experienceData.summary}
             </p>
 
@@ -140,10 +143,10 @@ function ExperiencePage() {
 
             <div className="grid gap-6 md:grid-cols-2">
               <div className="space-y-2.5">
-                <h3 className="text-sm font-semibold text-slate-800">
+                <h3 className="text-sm font-semibold text-foreground">
                   Core Responsibilities
                 </h3>
-                <ul className="list-disc pl-4 space-y-1.5 text-xs sm:text-sm font-light text-slate-500 leading-relaxed">
+                <ul className="list-disc pl-4 space-y-1.5 text-xs sm:text-sm font-light text-muted-foreground leading-relaxed">
                   {experienceData.responsibilities.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -152,7 +155,7 @@ function ExperiencePage() {
 
               <div className="space-y-5">
                 <div className="space-y-2.5">
-                  <h3 className="text-sm font-semibold text-slate-800">
+                  <h3 className="text-sm font-semibold text-foreground">
                     Key Systems Shipped
                   </h3>
                   <div className="flex flex-wrap gap-1.5">
@@ -164,7 +167,7 @@ function ExperiencePage() {
                       >
                         <Badge
                           variant="secondary"
-                          className="px-2.5 py-1 text-xs font-normal text-slate-600 hover:bg-slate-200/80 hover:text-slate-800 transition-colors"
+                          className="px-2.5 py-1 text-xs font-normal text-secondary-foreground hover:bg-accent hover:text-accent-foreground transition-colors"
                         >
                           {project.title}
                         </Badge>
@@ -174,7 +177,7 @@ function ExperiencePage() {
                 </div>
 
                 <div className="space-y-2.5">
-                  <h3 className="text-sm font-semibold text-slate-800">
+                  <h3 className="text-sm font-semibold text-foreground">
                     Core Stack Used
                   </h3>
                   <div className="flex flex-wrap gap-1.5">
@@ -182,7 +185,7 @@ function ExperiencePage() {
                       <Badge
                         key={tech}
                         variant="outline"
-                        className="px-2.5 py-0.5 text-xs font-normal text-slate-500"
+                        className="px-2.5 py-0.5 text-xs font-normal text-muted-foreground"
                       >
                         {tech}
                       </Badge>

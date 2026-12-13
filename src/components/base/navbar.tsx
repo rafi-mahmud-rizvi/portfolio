@@ -7,7 +7,6 @@ import {
   House,
   SlidersHorizontal,
   SquareLibrary,
-  Sun,
 } from 'lucide-react'
 import {
   NavigationMenu,
@@ -19,6 +18,7 @@ import {
 } from '@/components/ui/navigation-menu'
 import { Button } from '../ui/button'
 import Logo from './logo'
+import ThemeToggle from './theme-toggle'
 import { type LinkOptions, Link } from '@tanstack/react-router'
 type TNavigationMenuItem = {
   label: string
@@ -44,7 +44,7 @@ const navigationMenuItems: TNavigationMenuItem[] = [
 ]
 export default function Navbar() {
   return (
-    <header className="px-4 border-b border-slate-200 py-2 sticky top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-sm">
+    <header className="px-4 border-b border-border py-2 sticky top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-sm">
       <NavigationMenu className="mx-auto max-w-6xl grid grid-cols-2 md:grid-cols-[1fr_4fr_1fr] gap-2">
         {/* *:bg-pink-300 */}
         <Logo />
@@ -73,7 +73,7 @@ export default function Navbar() {
             <NavigationMenuItem key={item.label}>
               <Link
                 to={item.href.to}
-                className="font-light text-sm text-slate-500! hover:text-slate-700! transition-colors"
+                className="font-light text-sm text-muted-foreground hover:text-foreground transition-colors"
               >
                 {item.label}
               </Link>
@@ -84,9 +84,7 @@ export default function Navbar() {
           <Button size={'icon-sm'} variant={'ghost'}>
             <Download />
           </Button>
-          <Button size={'icon-sm'} variant={'ghost'}>
-            <Sun />
-          </Button>
+          <ThemeToggle />
           <Button
             asChild
             size={'sm'}

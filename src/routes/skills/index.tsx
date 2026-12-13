@@ -300,14 +300,17 @@ function SkillsPage() {
   return (
     <div className="px-4">
       <div ref={containerRef} className="mx-auto max-w-4xl py-10 space-y-10">
-        <header className="space-y-3 border-b border-slate-200/80 pb-8">
-          <Badge variant="secondary" className="px-3 py-1 text-slate-600">
+        <header className="space-y-3 border-b border-border pb-8">
+          <Badge
+            variant="secondary"
+            className="px-3 py-1 text-muted-foreground"
+          >
             Skills
           </Badge>
-          <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-slate-800">
+          <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-foreground">
             Technical Skills &amp; Stack
           </h1>
-          <p className="max-w-2xl text-sm text-slate-500 font-light leading-relaxed">
+          <p className="max-w-2xl text-sm text-muted-foreground font-light leading-relaxed">
             Detailed breakdown of the technologies I use to architect
             dashboards, admin panels, and responsive production web
             applications—from type-safe frontend frameworks and animation to
@@ -315,25 +318,25 @@ function SkillsPage() {
           </p>
         </header>
 
-        <div className="divide-y divide-slate-200/80">
+        <div className="divide-y divide-border">
           {skillCategories.map((category) => (
             <section
               key={category.id}
               className="skill-section py-8 first:pt-2 grid gap-6 md:grid-cols-[240px_1fr]"
             >
               <div className="space-y-1.5">
-                <p className="text-xs font-mono text-slate-400">
+                <p className="text-xs font-mono text-muted-foreground">
                   {category.num}
                 </p>
-                <h2 className="text-lg font-semibold tracking-tight text-slate-800">
+                <h2 className="text-lg font-semibold tracking-tight text-foreground">
                   {category.title}
                 </h2>
-                <p className="text-xs text-slate-500 font-light leading-relaxed">
+                <p className="text-xs text-muted-foreground font-light leading-relaxed">
                   {category.summary}
                 </p>
               </div>
 
-              <div className="divide-y divide-slate-200/70">
+              <div className="divide-y divide-border/70">
                 {category.items.map((item) => {
                   const ItemIcon = item.icon
 
@@ -345,17 +348,17 @@ function SkillsPage() {
                       <div className="space-y-1 max-w-xl">
                         <div className="flex items-center gap-2">
                           {ItemIcon && <ItemIcon className="size-4 shrink-0" />}
-                          <h3 className="text-sm font-semibold text-slate-800">
+                          <h3 className="text-sm font-semibold text-foreground">
                             {item.name}
                           </h3>
                         </div>
-                        <p className="text-xs text-slate-500 font-light leading-relaxed">
+                        <p className="text-xs text-muted-foreground font-light leading-relaxed">
                           {item.detail}
                         </p>
                       </div>
                       <Badge
                         variant="secondary"
-                        className="self-start shrink-0 px-2.5 py-0.5 text-xs font-medium text-slate-600"
+                        className="self-start shrink-0 px-2.5 py-0.5 text-xs font-medium text-secondary-foreground"
                       >
                         {item.tag}
                       </Badge>
@@ -367,29 +370,29 @@ function SkillsPage() {
           ))}
         </div>
 
-        <section className="skill-section pt-8 border-t border-slate-200/80 grid gap-6 md:grid-cols-[240px_1fr]">
+        <section className="skill-section pt-8 border-t border-border grid gap-6 md:grid-cols-[240px_1fr]">
           <div className="space-y-1.5">
-            <p className="text-xs font-mono text-slate-400">07</p>
-            <h2 className="text-lg font-semibold tracking-tight text-slate-800">
+            <p className="text-xs font-mono text-muted-foreground">07</p>
+            <h2 className="text-lg font-semibold tracking-tight text-foreground">
               Languages
             </h2>
-            <p className="text-xs text-slate-500 font-light leading-relaxed">
+            <p className="text-xs text-muted-foreground font-light leading-relaxed">
               Communication proficiency across reading, writing, listening, and
               speaking.
             </p>
           </div>
 
-          <div className="divide-y divide-slate-200/70 border-t border-slate-200/70 md:border-t-0">
+          <div className="divide-y divide-border/70 border-t border-border/70 md:border-t-0">
             {languages.map((lang) => (
               <div
                 key={lang.name}
                 className="py-4 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-800">
+                  <h3 className="text-sm font-semibold text-foreground">
                     {lang.name}
                   </h3>
-                  <p className="text-xs text-slate-500 font-light mt-0.5">
+                  <p className="text-xs text-muted-foreground font-light mt-0.5">
                     {lang.subtitle}
                   </p>
                 </div>
@@ -398,7 +401,7 @@ function SkillsPage() {
                     <Badge
                       key={level}
                       variant="secondary"
-                      className="px-2.5 py-0.5 text-xs font-normal text-slate-600"
+                      className="px-2.5 py-0.5 text-xs font-normal text-secondary-foreground"
                     >
                       {level}
                     </Badge>
