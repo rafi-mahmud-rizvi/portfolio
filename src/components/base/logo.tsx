@@ -5,7 +5,12 @@ export default function Logo() {
   return (
     <Link
       to="/"
-      className="text-base font-medium text-muted-foreground capitalize tracking-tight flex items-center gap-2 hover:text-foreground transition-colors"
+      activeOptions={{ exact: true }}
+      className="text-base font-medium capitalize tracking-tight flex items-center gap-2 transition-colors"
+      activeProps={{ className: 'text-foreground' }}
+      inactiveProps={{
+        className: 'text-muted-foreground hover:text-foreground',
+      }}
     >
       <Terminal />
       {/* rafi mahmud */}

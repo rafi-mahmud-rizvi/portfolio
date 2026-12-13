@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { cn } from 'cn'
 import { Monitor, Moon, Sun } from 'lucide-react'
 import {
   Select,
@@ -11,6 +12,7 @@ import {
 export type TTheme = 'system' | 'light' | 'dark'
 
 export const THEME_STORAGE_KEY = 'portfolio-theme'
+const THEME_CHANGE_EVENT = 'portfolio-theme-change'
 
 export const themeInitScript = `
 (function () {
@@ -39,14 +41,27 @@ function applyTheme(theme: TTheme) {
   root.style.colorScheme = isDark ? 'dark' : 'light'
 }
 
-export default function ThemeToggle() {
+/**
+ * Reads, updates, and synchronizes the persisted theme preference across UI controls.
+ */
+export function useThemePreference() {
   const [theme, setTheme] = useState<TTheme>('system')
 
   useEffect(() => {
-    const saved = window.localStorage.getItem(THEME_STORAGE_KEY)
-    const initialTheme: TTheme = isValidTheme(saved) ? saved : 'system'
-    setTheme(initialTheme)
-    applyTheme(initialTheme)
+    const syncFromStorage = () => {
+      const saved = window.localStorage.getItem(THEME_STORAGE_KEY)
+      const nextTheme: TTheme = isValidTheme(saved) ? saved : 'system'
+      setTheme(nextTheme)
+      applyTheme(nextTheme)
+    }
+
+    syncFromStorage()
+    window.addEventListener(THEME_CHANGE_EVENT, syncFromStorage)
+    window.addEventListener('storage', syncFromStorage)
+    return () => {
+      window.removeEventListener(THEME_CHANGE_EVENT, syncFromStorage)
+      window.removeEventListener('storage', syncFromStorage)
+    }
   }, [])
 
   useEffect(() => {
@@ -64,14 +79,24 @@ export default function ThemeToggle() {
     setTheme(value)
     window.localStorage.setItem(THEME_STORAGE_KEY, value)
     applyTheme(value)
+    window.dispatchEvent(new Event(THEME_CHANGE_EVENT))
   }
 
+  return { theme, setTheme: handleThemeChange }
+}
+
+export default function ThemeToggle({ className }: { className?: string }) {
+  const { theme, setTheme } = useThemePreference()
+
   return (
-    <Select value={theme} onValueChange={handleThemeChange}>
+    <Select value={theme} onValueChange={setTheme}>
       <SelectTrigger
         size="sm"
         aria-label="Select theme"
-        className="w-[110px] text-xs font-light text-muted-foreground cursor-pointer"
+        className={cn(
+          'w-[110px] text-xs font-light text-muted-foreground cursor-pointer',
+          className,
+        )}
       >
         <SelectValue placeholder="Theme" />
       </SelectTrigger>

@@ -7,6 +7,7 @@ import TailwindIcon from '#/assets/icons/tailwind-icon'
 import TanstackIcon from '#/assets/icons/tanstack-icon'
 import TypescriptIcon from '#/assets/icons/typescript-icon'
 import encoderItLogo from '#/assets/image/encoderit-logo.png'
+import profileImage from '#/assets/image/profile.jpg'
 import ContactFormCard from '#/components/base/contact-form-card'
 import SkillsSection from '#/components/base/skills-section'
 import { Badge } from '#/components/ui/badge'
@@ -60,10 +61,11 @@ function Home() {
   return (
     <div className="px-4">
       <div className="mx-auto max-w-2xl py-12 space-y-8">
-        <div className="flex items-center gap-2">
+        <div className="flex flex-col items-center text-center sm:flex-row sm:text-left gap-4">
           <img
-            className="size-28 rounded-full object-center object-cover"
-            src="https://images.unsplash.com/photo-1521119989659-a83eee488004?q=80&w=1023&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+            className="size-28 rounded-full object-top object-cover border border-border shrink-0"
+            src={profileImage}
+            alt="Rafi Mahmud Rizvi"
           />
           <div className="flex-1 space-y-2">
             <h2 className="text-4xl tracking-tight font-black capitalize text-foreground">
