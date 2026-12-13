@@ -7,9 +7,11 @@ import TailwindIcon from '#/assets/icons/tailwind-icon'
 import TanstackIcon from '#/assets/icons/tanstack-icon'
 import TypescriptIcon from '#/assets/icons/typescript-icon'
 import encoderItLogo from '#/assets/image/encoderit-logo.png'
+import ContactFormCard from '#/components/base/contact-form-card'
 import SkillsSection from '#/components/base/skills-section'
 import { Badge } from '#/components/ui/badge'
 import { Card, CardContent } from '#/components/ui/card'
+import { projects } from '#/lib/projects'
 import { createFileRoute } from '@tanstack/react-router'
 import dayjs from 'dayjs'
 import { ExternalLink } from 'lucide-react'
@@ -29,92 +31,6 @@ const experiences = [
       'Integrated frontend applications with REST APIs and backend services.',
       'Implemented UI features using modern frontend frameworks and styling tools.',
       'Collaborated with team members to deliver and refine application features.',
-    ],
-  },
-]
-
-type TProject = {
-  title: string
-  description: string
-  url: string
-  techStack: string[]
-  image?: string
-}
-
-const projects: TProject[] = [
-  {
-    title: 'CosMediCenter',
-    description:
-      'Platform for cosmetic, aesthetic, dental, and nutrition services with affordable wellness plans and provider discovery.',
-    url: 'https://comedicenter.vercel.app',
-    techStack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
-  },
-  {
-    title: 'CosMediCenter Admin Panel',
-    description:
-      'Admin dashboard panel for managing CosMediCenter providers, services, plans, and platform operations.',
-    url: 'https://comedicenter-admin.vercel.app',
-    techStack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
-  },
-  {
-    title: 'TEPTH — Exam Preparation & Testing House',
-    description:
-      'Authorized test centre and exam preparation platform (IELTS, TOEFL iBT, PTE, GRE) with course registration, exam booking, and online payments.',
-    url: 'https://education-center-frontend.vercel.app',
-    techStack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
-  },
-  {
-    title: 'TEPTH Admin',
-    description:
-      'Admin dashboard for TEPTH to manage courses, mock test bookings, exam details, and student registrations.',
-    url: 'https://educational-center-admin.vercel.app',
-    techStack: ['React', 'Vite', 'TypeScript', 'Tailwind CSS'],
-  },
-  {
-    title: 'Quiz Management (Users)',
-    description:
-      'Interactive multilingual quiz application with result validation, quiz submission, and client-side state management.',
-    url: 'https://quiz-management-users.vercel.app',
-    techStack: [
-      'TanStack Start',
-      'TanStack Query',
-      'TanStack Store',
-      'TypeScript',
-      'Tailwind CSS',
-    ],
-  },
-  {
-    title: 'Quiz Management Admin',
-    description:
-      'Dark-themed admin dashboard for managing quizzes, questions, and user submissions.',
-    url: 'https://quiz-management-admin.vercel.app',
-    techStack: ['React', 'Vite', 'TypeScript', 'Tailwind CSS'],
-  },
-  {
-    title: 'FIRASA — AI Face Personality Score',
-    description:
-      'AI-powered personality analysis platform revealing Big 5 personality scores from a 5-second video upload or recording with privacy-first auto-deletion.',
-    url: 'https://firasa.vercel.app',
-    techStack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
-  },
-  {
-    title: 'Familj Admin',
-    description:
-      'Admin dashboard for managing weekly schedules, flagged content, and platform operations.',
-    url: 'https://familj-admin.vercel.app',
-    techStack: ['React', 'Vite', 'TypeScript', 'Tailwind CSS'],
-  },
-  {
-    title: 'Webblypen',
-    description:
-      'Web application featuring authenticated user workflows built with React Hook Form and React Query.',
-    url: 'https://webblypen-live.vercel.app',
-    techStack: [
-      'Next.js',
-      'React',
-      'TypeScript',
-      'React Hook Form',
-      'TanStack Query',
     ],
   },
 ]
@@ -143,13 +59,13 @@ const educations = [
 function Home() {
   return (
     <div className="px-4">
-      <div className="mx-auto max-w-2xl py-8 space-y-6">
+      <div className="mx-auto max-w-2xl py-12 space-y-8">
         <div className="flex items-center gap-2">
           <img
             className="size-28 rounded-full object-center object-cover"
             src="https://images.unsplash.com/photo-1521119989659-a83eee488004?q=80&w=1023&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
           />
-          <div className="flex-1 space-y-1">
+          <div className="flex-1 space-y-2">
             <h2 className="text-4xl tracking-tight font-black capitalize text-slate-800">
               rafi mahmud rizvi
             </h2>
@@ -159,7 +75,7 @@ function Home() {
             </p>
             <Badge
               variant="outline"
-              className="border-lime-500 text-lime-600 text-xs mt-3"
+              className="border-lime-500 text-lime-600 text-xs mt-4"
             >
               <div className="size-1.5 bg-lime-600 rounded-full" />
               Available for hire
@@ -363,6 +279,19 @@ function Home() {
       </div>
 
       <SkillsSection />
+
+      <div className="mx-auto max-w-2xl py-8 space-y-6">
+        <div className="flex flex-col items-center gap-3 text-center">
+          <Badge variant="secondary" className="px-3 py-1 text-slate-600">
+            Contact
+          </Badge>
+          <p className="text-slate-500 font-light">
+            Have a question or want to work together? Send me a message:
+          </p>
+        </div>
+
+        <ContactFormCard />
+      </div>
     </div>
   )
 }

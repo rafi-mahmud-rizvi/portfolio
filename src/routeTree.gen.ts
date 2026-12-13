@@ -10,14 +10,21 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ContactIndexRouteImport } from './routes/contact/index'
 import { Route as EducationIndexRouteImport } from './routes/education/index'
 import { Route as ExperienceIndexRouteImport } from './routes/experience/index'
 import { Route as ProjectsIndexRouteImport } from './routes/projects/index'
+import { Route as ProjectsSlugRouteImport } from './routes/projects/$slug'
 import { Route as SkillsIndexRouteImport } from './routes/skills/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactIndexRoute = ContactIndexRouteImport.update({
+  id: '/contact/',
+  path: '/contact/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EducationIndexRoute = EducationIndexRouteImport.update({
@@ -35,6 +42,11 @@ const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
   path: '/projects/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
+  id: '/projects/$slug',
+  path: '/projects/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SkillsIndexRoute = SkillsIndexRouteImport.update({
   id: '/skills/',
   path: '/skills/',
@@ -43,6 +55,8 @@ const SkillsIndexRoute = SkillsIndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/projects/$slug': typeof ProjectsSlugRoute
+  '/contact/': typeof ContactIndexRoute
   '/education/': typeof EducationIndexRoute
   '/experience/': typeof ExperienceIndexRoute
   '/projects/': typeof ProjectsIndexRoute
@@ -50,6 +64,8 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/projects/$slug': typeof ProjectsSlugRoute
+  '/contact': typeof ContactIndexRoute
   '/education': typeof EducationIndexRoute
   '/experience': typeof ExperienceIndexRoute
   '/projects': typeof ProjectsIndexRoute
@@ -58,6 +74,8 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/projects/$slug': typeof ProjectsSlugRoute
+  '/contact/': typeof ContactIndexRoute
   '/education/': typeof EducationIndexRoute
   '/experience/': typeof ExperienceIndexRoute
   '/projects/': typeof ProjectsIndexRoute
@@ -65,12 +83,28 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/education/' | '/experience/' | '/projects/' | '/skills/'
+  fullPaths:
+    | '/'
+    | '/projects/$slug'
+    | '/contact/'
+    | '/education/'
+    | '/experience/'
+    | '/projects/'
+    | '/skills/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/education' | '/experience' | '/projects' | '/skills'
+  to:
+    | '/'
+    | '/projects/$slug'
+    | '/contact'
+    | '/education'
+    | '/experience'
+    | '/projects'
+    | '/skills'
   id:
     | '__root__'
     | '/'
+    | '/projects/$slug'
+    | '/contact/'
     | '/education/'
     | '/experience/'
     | '/projects/'
@@ -79,6 +113,8 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ProjectsSlugRoute: typeof ProjectsSlugRoute
+  ContactIndexRoute: typeof ContactIndexRoute
   EducationIndexRoute: typeof EducationIndexRoute
   ExperienceIndexRoute: typeof ExperienceIndexRoute
   ProjectsIndexRoute: typeof ProjectsIndexRoute
@@ -92,6 +128,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact/': {
+      id: '/contact/'
+      path: '/contact'
+      fullPath: '/contact/'
+      preLoaderRoute: typeof ContactIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/education/': {
@@ -115,6 +158,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/$slug': {
+      id: '/projects/$slug'
+      path: '/projects/$slug'
+      fullPath: '/projects/$slug'
+      preLoaderRoute: typeof ProjectsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/skills/': {
       id: '/skills/'
       path: '/skills'
@@ -127,6 +177,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ProjectsSlugRoute: ProjectsSlugRoute,
+  ContactIndexRoute: ContactIndexRoute,
   EducationIndexRoute: EducationIndexRoute,
   ExperienceIndexRoute: ExperienceIndexRoute,
   ProjectsIndexRoute: ProjectsIndexRoute,
